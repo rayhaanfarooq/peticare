@@ -1,0 +1,168 @@
+.animal {
+  display: block;
+  overflow: visible;
+}
+
+.white {
+  fill: #fff;
+}
+
+.ink,
+.cat {
+  fill: var(--ink);
+}
+
+.pink {
+  fill: #f0a3b1;
+}
+
+/* Cat */
+
+.catTail,
+.catTailHanging {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transform-origin: 22px 90px;
+  animation: swish 2.6s ease-in-out infinite alternate;
+}
+
+.catEye {
+  fill: var(--ball);
+}
+
+/* Rabbit */
+
+.rabbitShade {
+  fill: #e2dae0;
+}
+
+.haunch {
+  fill: none;
+  stroke: #e2dae0;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ear {
+  transform-origin: 48px 36px;
+  animation: twitch 4.2s ease-in-out infinite;
+}
+
+/* Tortoise */
+
+.tortoiseSkin {
+  fill: #a8ad5c;
+}
+
+.shell {
+  fill: #66762c;
+}
+
+.shellLines {
+  fill: none;
+  stroke: #47541b;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.shellRim {
+  fill: #47541b;
+}
+
+.smile {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.tortoiseHead {
+  animation: peek 6s ease-in-out infinite;
+}
+
+/* Parrot */
+
+.parrot {
+  fill: #9a9fae;
+}
+
+.parrotWing {
+  fill: #747a8b;
+}
+
+.parrotTail {
+  fill: #d8372f;
+}
+
+.parrotEye {
+  fill: #f3d23c;
+}
+
+.feet {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.parrotHead {
+  transform-origin: 34px 26px;
+  animation: tilt 5s ease-in-out infinite;
+}
+
+@keyframes swish {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes twitch {
+  0%,
+  86%,
+  100% {
+    transform: none;
+  }
+  90%,
+  96% {
+    transform: rotate(-12deg);
+  }
+  93% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes peek {
+  0%,
+  55%,
+  100% {
+    transform: none;
+  }
+  65%,
+  85% {
+    transform: translateX(-9px);
+  }
+}
+
+@keyframes tilt {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+  58%,
+  82% {
+    transform: rotate(16deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animal * {
+    animation: none;
+  }
+}

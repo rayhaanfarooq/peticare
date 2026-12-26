@@ -1,0 +1,113 @@
+.dog {
+  display: flex;
+  height: calc(130 * var(--u, 1px));
+  width: 100%;
+}
+
+.rear,
+.front {
+  flex: none;
+  height: 100%;
+  overflow: visible;
+}
+
+.rear {
+  width: calc(100 * var(--u, 1px));
+}
+
+.front {
+  width: calc(160 * var(--u, 1px));
+}
+
+.middle {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  margin-inline: -1px;
+}
+
+.coat {
+  fill: var(--dog);
+}
+
+.near {
+  fill: var(--dog);
+}
+
+.far,
+.ear {
+  fill: var(--dog-shade);
+}
+
+.tail {
+  fill: none;
+  stroke: var(--dog);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transform-origin: 32px 68px;
+  animation: wag 0.5s ease-in-out infinite alternate;
+}
+
+.legA,
+.legB {
+  transform-origin: 52px 88px;
+  transform: rotate(calc(var(--step, 0) * 16deg));
+}
+
+.legB {
+  transform-origin: 30px 88px;
+  transform: rotate(calc(var(--step, 0) * -16deg));
+}
+
+.collar {
+  fill: none;
+  stroke: var(--collar, var(--ball));
+  stroke-width: 7;
+}
+
+.tag {
+  fill: var(--collar, var(--ball));
+}
+
+.eye {
+  fill: var(--ink);
+}
+
+.nose {
+  fill: var(--nose, var(--ink));
+}
+
+.mouth {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.paper path:first-child {
+  fill: #fff;
+}
+
+.paper path:last-child {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+@keyframes wag {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tail {
+    animation: none;
+  }
+}

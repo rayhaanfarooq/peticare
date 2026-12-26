@@ -1,0 +1,395 @@
+/* Header ---------------------------------------------------------------- */
+
+.header {
+  background: var(--sky);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 84px;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.dotless {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  bottom: 0.7em;
+  left: 50%;
+  width: 0.34em;
+  height: 0.34em;
+  transform: translateX(-50%);
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+}
+
+.nav a {
+  padding-block: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.join {
+  min-height: 46px;
+  padding-inline: 22px;
+}
+
+/* Hero copy ------------------------------------------------------------- */
+
+.title {
+  font-size: clamp(3.250rem, 7.200vw, 6.750rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  max-width: 40ch;
+  margin: 26px 0 30px;
+  font-size: 1.1875rem;
+}
+
+/* Jobs: a white sheet with its canary copy attached ---------------------- */
+
+.jobs {
+  padding-block: var(--section);
+}
+
+.jobsHead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px clamp(32px, 5vw, 88px);
+  align-items: end;
+  margin-bottom: clamp(120px, 10vw, 148px);
+}
+
+.jobsHead p {
+  max-width: 46ch;
+  font-size: 1.1875rem;
+}
+
+.sheet {
+  position: relative;
+}
+
+/* On top of the paperwork, where cats sit. */
+.sheetCat {
+  --u: 1.100px;
+  position: absolute;
+  bottom: 100%;
+  right: clamp(20px, 5vw, 72px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 30px 50px -40px rgb(53 18 26 / 0.6);
+}
+
+.table th,
+.table td {
+  padding: 24px clamp(20px, 2.500vw, 40px);
+  vertical-align: baseline;
+}
+
+.table thead th {
+  padding-block: 20px;
+  border-bottom: 2px solid var(--ink);
+  font-weight: 600;
+}
+
+.table tbody tr + tr > * {
+  border-top: 1px solid rgb(53 18 26 / 0.18);
+}
+
+.table tbody th {
+  width: 30%;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.400vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.table tr > :last-child {
+  width: 30%;
+  border-left: 3px dotted var(--ink);
+  background: var(--canary);
+}
+
+.table tbody td:last-child {
+  font-weight: 600;
+}
+
+/* Limits: plain on purpose, no animals ------------------------------------ */
+
+.vetOnly {
+  padding-block: var(--section);
+  background: #fff;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px clamp(28px, 4vw, 64px);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.limits > div {
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.limits dt {
+  margin-bottom: 8px;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.limits dd {
+  max-width: 36ch;
+  font-size: 1.125rem;
+}
+
+/* Questions ------------------------------------------------------------- */
+
+.questions {
+  padding-block: var(--section);
+}
+
+.questionsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 5vw, 88px);
+  align-items: start;
+}
+
+.questionList {
+  position: relative;
+}
+
+.perch {
+  --u: 1.200px;
+  position: absolute;
+  bottom: 100%;
+  right: 48px;
+  pointer-events: none;
+}
+
+.question {
+  border-top: 2px solid var(--ink);
+}
+
+.question:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.question summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 1.900vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  list-style: none;
+  cursor: pointer;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 3px 100% no-repeat;
+}
+
+.question[open] summary::after {
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 3px no-repeat;
+}
+
+.question p {
+  max-width: 60ch;
+  padding-bottom: 26px;
+}
+
+/* Close ----------------------------------------------------------------- */
+
+.close {
+  --u: 1.500px;
+  --collar: #fff;
+  padding-top: var(--section);
+  background: var(--ball);
+  overflow: clip;
+}
+
+.closeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px clamp(32px, 5vw, 88px);
+  align-items: start;
+}
+
+.close h2 {
+  font-size: clamp(3.250rem, 8.500vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.close h2 + p {
+  max-width: 38ch;
+  margin-top: 26px;
+  font-size: 1.1875rem;
+}
+
+/* Tail off one side of the page, nose nearly at the other. */
+.longDog {
+  position: relative;
+  width: calc(100% - 24px + 20 * var(--u));
+  margin-top: clamp(56px, 7vw, 104px);
+  margin-left: calc(-20 * var(--u));
+}
+
+/* Feet on the dog's back, 52 units below the top of its head. */
+.riders {
+  position: absolute;
+  bottom: calc(77 * var(--u));
+  left: calc(90 * var(--u));
+  right: calc(190 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+}
+
+.footer {
+  padding-block: 36px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.footerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+@media (max-width: 960px) {
+  .nav {
+    display: none;
+  }
+
+  .join {
+    margin-left: auto;
+  }
+
+  .jobsHead,
+  .limits,
+  .questionsGrid,
+  .closeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .bar {
+    min-height: 72px;
+  }
+
+  .close {
+    --u: 0.8px;
+  }
+
+  .longDog {
+    margin-top: 88px;
+  }
+
+  .riders {
+    left: calc(50 * var(--u));
+    right: calc(150 * var(--u));
+  }
+
+  /* Three fit; the tortoise is the widest. */
+  .riders > :first-child {
+    display: none;
+  }
+
+  .perch {
+    --u: 0.9px;
+    right: 12px;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table tbody th,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr > *,
+  .table tbody tr + tr > *,
+  .table tbody tr > :last-child {
+    width: 100%;
+    border: 0;
+  }
+
+  .table tbody th {
+    padding-block: 26px 0;
+  }
+
+  .table td {
+    padding-block: 8px 20px;
+  }
+
+  .table tbody tr > td:last-child {
+    padding-block: 14px;
+    border-top: 3px dotted var(--ink);
+  }
+
+  .table td:last-child::before {
+    content: attr(data-label) ": ";
+    font-weight: 400;
+  }
+}
